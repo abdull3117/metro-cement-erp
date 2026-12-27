@@ -64,7 +64,7 @@ a.btn{text-decoration:none;color:inherit}a.btn.pri{color:#fff}
 
 /* shell */
 #app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100%}
-#side{background:linear-gradient(170deg,light-dark(#a8204e,#3a0d1d) 0%,light-dark(#911941,#24080f) 55%,light-dark(#6d1531,#1a060c) 100%);color:var(--sideink);padding:16px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto}
+#side{background:linear-gradient(170deg,light-dark(#a8204e,#3a0d1d) 0%,light-dark(#911941,#24080f) 55%,light-dark(#6d1531,#1a060c) 100%);color:var(--sideink);padding:16px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:calc(100vh / var(--z,1));overflow-y:auto}
 #side .brand{display:flex;gap:12px;align-items:center;padding:4px 6px 14px}
 #side .brand .logo{width:56px;height:56px;flex:none;padding:6px}#side .brand .logo .logoimg{display:grid;place-items:center}
 #side .brand b{font-family:Outfit;font-size:15px;display:block;line-height:1.1}
@@ -84,7 +84,8 @@ a.btn{text-decoration:none;color:inherit}a.btn.pri{color:#fff}
 .who div{line-height:1.2}.who b{display:block;font-size:12px}.who small{color:var(--mute);font-size:10px}
 #menu{display:none}
 @media(max-width:600px){#top .ttl{flex-basis:100%;order:-1}#cur{min-width:0;width:130px}.cl,#out span{display:none}}
-#view{padding:clamp(16px,2.5vw,28px);display:grid;gap:20px;max-width:1500px;width:100%}
+#view{padding:clamp(16px,2.5vw,28px);display:grid;gap:20px;max-width:1900px;width:100%}
+@media(min-width:1700px){html{zoom:1.15;--z:1.15}}@media(min-width:1950px){html{zoom:1.3;--z:1.3}}@media(min-width:2250px){html{zoom:1.5;--z:1.5}}@media(min-width:2700px){html{zoom:1.75;--z:1.75}}@media(min-width:3200px){html{zoom:2;--z:2}}
 @media(max-width:900px){#app{grid-template-columns:1fr}#side{position:fixed;inset:0 auto 0 0;width:270px;z-index:50;transform:translateX(-100%);transition:transform .2s}#side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}#menu{display:inline-flex}.who div{display:none}}
 
 /* module */
