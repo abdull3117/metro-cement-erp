@@ -1116,7 +1116,7 @@ async function ldXLS(){await loadLib('xlsx');const L=ledgerData(),c=v=>+((v)/rat
 
 /* ---------- boot ---------- */
 addEventListener('claude:export',e=>{if(MOD[VIEW])e.detail.setRows('#tbl',rowsOf(VIEW).map(({x})=>Object.fromEntries(MOD[VIEW].cols.map(c=>[c.l,String(c.f?c.f(x):c.t=='money'?money(x[c.k]):x[c.k]??'').replace(/<[^>]+>/g,'')]))))});
-if(CLOUD){showLogin();CLOUD.auth.getSession().then(({data})=>{if(data&&data.session)cloudBoot(data.session.user).catch(()=>{$('#le').textContent='Could not reach the server. Check your internet connection.'})})}
+if(CLOUD){$('#login').hidden=true;const fail=()=>{showLogin();$('#le').textContent='Could not reach the server. Check your internet connection.'};CLOUD.auth.getSession().then(({data})=>{if(data&&data.session)cloudBoot(data.session.user).catch(fail);else showLogin()}).catch(()=>showLogin())}
 else{const su=SS.get('metro-session'),me=su&&USERS.find(x=>x.u==su);if(me)start(me);else showLogin()}
 paintLogos();
 }
